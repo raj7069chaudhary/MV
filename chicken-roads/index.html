@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Chicken Roads</title>
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <h1 class="title">Chicken Roads</h1>
+      </header>
+
+      <main class="stage">
+        <canvas id="gameCanvas" width="480" height="640"></canvas>
+
+        <div class="hud">
+          <div class="stats">
+            <span>Score: <strong id="score">0</strong></span>
+            <span>Lives: <strong id="lives">3</strong></span>
+            <span>Level: <strong id="level">1</strong></span>
+          </div>
+          <div class="controls">
+            <button id="pauseBtn" type="button" aria-label="Pause or resume">Pause</button>
+            <button id="restartBtn" type="button" aria-label="Restart" class="secondary">Restart</button>
+          </div>
+          <div id="message" class="message" aria-live="polite"></div>
+        </div>
+
+        <div class="dpad" aria-label="On-screen controls">
+          <button class="btn up" data-dir="up" aria-label="Move up">▲</button>
+          <div class="hrow">
+            <button class="btn left" data-dir="left" aria-label="Move left">◀</button>
+            <button class="btn down" data-dir="down" aria-label="Move down">▼</button>
+            <button class="btn right" data-dir="right" aria-label="Move right">▶</button>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <span>Use arrow keys or the on-screen D-pad. Press P to pause.</span>
+      </footer>
+    </div>
+
+    <script src="./game.js"></script>
+  </body>
+</html>

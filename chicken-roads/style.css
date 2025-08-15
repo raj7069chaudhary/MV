@@ -1,0 +1,75 @@
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: radial-gradient(1200px 800px at 50% -20%, #eaf7ff 0%, #cde6ff 40%, #9ec7ff 100%) fixed;
+  color: #0e1b2b;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  display: grid;
+  place-items: center;
+}
+
+.app { width: min(94vw, 520px); }
+.header { text-align: center; }
+.title { margin: 16px 0 8px; font-size: 28px; letter-spacing: 0.5px; }
+.footer { text-align: center; color: #24415f; opacity: 0.8; margin: 12px 0 20px; font-size: 13px; }
+
+.stage { position: relative; display: grid; place-items: center; }
+canvas#gameCanvas {
+  display: block;
+  width: 480px;
+  height: 640px;
+  border-radius: 12px;
+  background: #a8d08d;
+  box-shadow: 0 20px 40px -16px rgba(6, 25, 44, 0.4), 0 2px 8px rgba(6, 25, 44, 0.2);
+}
+
+.hud {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  pointer-events: none;
+}
+.hud .stats { display: flex; gap: 12px; background: rgba(255,255,255,0.8); padding: 6px 10px; border-radius: 8px; }
+.hud .controls { display: flex; gap: 8px; pointer-events: auto; }
+.hud .message { position: absolute; top: 48px; left: 50%; transform: translateX(-50%); background: rgba(255,255,255,0.9); padding: 6px 10px; border-radius: 8px; font-weight: 600; color: #1b2a41; }
+
+button {
+  appearance: none;
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: #0e7afe;
+  color: white;
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(6,25,44,0.25);
+  cursor: pointer;
+}
+button.secondary { background: #24415f; }
+button:active { transform: translateY(1px); }
+
+.dpad {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-rows: auto auto;
+  gap: 8px;
+  background: rgba(255,255,255,0.6);
+  padding: 8px;
+  border-radius: 12px;
+  backdrop-filter: blur(4px);
+}
+.dpad .hrow { display: grid; grid-template-columns: auto auto auto; gap: 8px; }
+.dpad .btn { width: 56px; height: 56px; font-size: 22px; display: grid; place-items: center; background: #0e7afe; color: white; }
+
+@media (max-width: 520px) {
+  .app { width: 100vw; }
+  canvas#gameCanvas { width: 100vw; height: calc(100vw * (640/480)); }
+}
